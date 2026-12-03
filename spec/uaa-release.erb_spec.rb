@@ -56,6 +56,19 @@ describe 'uaa-release erb generation' do
     expect(actual).to eq(expected)
   end
 
+  context 'when rendering the UAA launcher' do
+    let(:manifest) { generate_cf_manifest('spec/input/bosh-lite.yml') }
+
+    it 'passes both positive DNS cache properties in the shared JVM options' do
+      launcher = read_and_parse_string_template('../jobs/uaa/templates/bin/uaa', manifest, false)
+      dns_options = launcher.lines.grep(/^JAVA_OPTS=/).flat_map do |line|
+        line.scan(/-D[^\s"]*ttl=\d+/)
+      end
+
+      expect(dns_options).to contain_exactly('-Dnetworkaddress.cache.ttl=0', '-Dsun.net.inetaddr.ttl=0')
+    end
+  end
+
   context 'using bosh links' do
     let(:generated_cf_manifest) {generate_cf_manifest(input, links)}
     let(:input) {'spec/input/bosh-lite.yml'}

@@ -1,0 +1,38 @@
+name: uaa
+version: 79.13.0
+commit_hash: 8135536a
+uncommitted_changes: false
+jobs:
+- name: acceptance-tests
+  version: 6805d66d1e1fd6043bd4646f81d4ea59fcba868bbbf1d0f32fdbbb7d2bd83b4f
+  fingerprint: 6805d66d1e1fd6043bd4646f81d4ea59fcba868bbbf1d0f32fdbbb7d2bd83b4f
+  sha1: sha256:d14bab33ad0ff934cd91872ec3c0ded43c26d36421223ed35ec1b1ce528f8b3f
+  packages:
+  - acceptance-tests
+- name: bbr-uaadb
+  version: b10586c070c07129cd8f62188cd4754c403fb163812607dce31985e8e61781f0
+  fingerprint: b10586c070c07129cd8f62188cd4754c403fb163812607dce31985e8e61781f0
+  sha1: sha256:d1ed1f3056979fdac54590424d9be63ba9e9b03eaf6292984d1028de7dae96a9
+  packages: []
+- name: uaa
+  version: b43c5d2b6d19b84515ceb925d1b7a648ab89aa2c982a0b8244f4032f2a82a2c0
+  fingerprint: b43c5d2b6d19b84515ceb925d1b7a648ab89aa2c982a0b8244f4032f2a82a2c0
+  sha1: sha256:2ad8aa1482698f4ee8ebbfc2a096ac7f0a9f66d597ccc0dbb6f97e167779570e
+  packages:
+  - uaa
+packages:
+- name: acceptance-tests
+  version: ae4deed6e7843cb2909e68a5f4f9a2adede84e50c2ee8c16cc73951e3940cd3b
+  fingerprint: ae4deed6e7843cb2909e68a5f4f9a2adede84e50c2ee8c16cc73951e3940cd3b
+  sha1: sha256:ca54e18dec52f085366c39a68c0b5e9189f5f8c49700d615d8ab312f3123ec2a
+  dependencies: []
+- name: uaa
+  version: c15ffbcf0d2c05ae340f260af5934745553cb8d2d1f4d2ccbf11fa3ad98166c5
+  fingerprint: c15ffbcf0d2c05ae340f260af5934745553cb8d2d1f4d2ccbf11fa3ad98166c5
+  sha1: sha256:abde5629f472ffb3aa548b81f95b862e8b7c67b189ff1bc8240336441081908e
+  dependencies: []
+license:
+  version: cc48a230dddf0499912777ce8ccf63b8ed7c22a4106f30b6934679272826f430
+  fingerprint: cc48a230dddf0499912777ce8ccf63b8ed7c22a4106f30b6934679272826f430
+  sha1: sha256:f98289619ac04578182dd62ac10ea1e940d05c35a045d87287ea8183af4e0315
+no_compression: false

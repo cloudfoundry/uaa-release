@@ -1,7 +1,7 @@
 acceptance-tests.tgz:
-  size: 38710216
-  object_id: 0f884846-a1bc-4170-6758-2b919a736174
-  sha: sha256:79942cfa12fc9d9fa499fd206a6187cd9e47424020c2b6665c064a4759a27d1b
+  size: 39162418
+  object_id: a8466be8-bc3f-4795-6c36-be203d028399
+  sha: sha256:09ef57d1c04c90dd4a111c26cd341e7fa2429baf5fca1a18aba1513b8e05d702
 apache-tomcat-11.0.29.tar.gz:
   size: 14798110
   object_id: f0d0aeaf-d680-4d06-444a-b968436fef3a

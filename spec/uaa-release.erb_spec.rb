@@ -585,6 +585,15 @@ describe 'uaa-release erb generation' do
       end
     end
 
+    ['', " \t\r\n"].each do |text|
+      it "rejects consent text #{text.inspect} when enabled" do
+        generated_cf_manifest['properties']['login']['branding']['loginConsent']['text'] = text
+        expect {
+          parsed_yaml
+        }.to raise_error(ArgumentError, /login.branding.loginConsent.text must be provided if login.branding.loginConsent.enabled is true/)
+      end
+    end
+
     context 'and enabled is false' do
       it 'does not require text and renders enabled as false' do
         generated_cf_manifest['properties']['login']['branding']['loginConsent']['enabled'] = false
@@ -628,7 +637,10 @@ describe 'uaa-release erb generation' do
     end
 
     context 'and declineLink is not a valid http/https URI' do
-      invalid_uris = ['www.example.com',
+      invalid_uris = ['http:foo',
+                      'http:///foo',
+                      'https:/foo',
+                      'www.example.com',
                       'gabr://example.com',
                       'example',
                       'example.com',

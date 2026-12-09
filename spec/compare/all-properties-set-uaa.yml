@@ -315,6 +315,8 @@ require_https: true
 https_port: 33333
 
 uaa:
+  cbom:
+    enabled: true
   url: http://all-properties-set:8888/uaa
   limitedFunctionality:
     statusFile: /var/vcap/data/uaa/test_bbr_limited_mode.lock

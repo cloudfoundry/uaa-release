@@ -129,6 +129,8 @@ require_https: true
 https_port: 8443
 
 uaa:
+  cbom:
+    enabled: false
   url: http://test.uaa.url
   limitedFunctionality:
     statusFile: /var/vcap/data/uaa/bbr_limited_mode.lock

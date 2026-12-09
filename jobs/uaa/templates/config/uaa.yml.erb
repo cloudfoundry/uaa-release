@@ -792,12 +792,13 @@
     login_consent_enabled = p_opt('login.branding.loginConsent.enabled')
     add_value(params, login_consent_enabled, 'login', 'branding', 'loginConsent', 'enabled') unless login_consent_enabled.nil?
 
-    if login_consent_enabled && !p_opt('login.branding.loginConsent.text')
+    login_consent_text = p_opt('login.branding.loginConsent.text')
+    if login_consent_enabled && (!login_consent_text.is_a?(String) || login_consent_text.strip.empty?)
       message = message + "\nlogin.branding.loginConsent.text must be provided if login.branding.loginConsent.enabled is true"
     end
 
     add_value(params, p('login.branding.loginConsent.title'), 'login', 'branding', 'loginConsent', 'title') if p_opt('login.branding.loginConsent.title')
-    add_value(params, p('login.branding.loginConsent.text'), 'login', 'branding', 'loginConsent', 'text') if p_opt('login.branding.loginConsent.text')
+    add_value(params, login_consent_text, 'login', 'branding', 'loginConsent', 'text') if login_consent_text
     add_value(params, p('login.branding.loginConsent.acceptButtonText'), 'login', 'branding', 'loginConsent', 'acceptButtonText') if p_opt('login.branding.loginConsent.acceptButtonText')
     add_value(params, p('login.branding.loginConsent.declineButtonText'), 'login', 'branding', 'loginConsent', 'declineButtonText') if p_opt('login.branding.loginConsent.declineButtonText')
 
@@ -805,7 +806,7 @@
       link = p('login.branding.loginConsent.declineLink').strip
       begin
         parsed = URI.parse(link)
-        raise URI::InvalidURIError.new unless parsed.is_a?(URI::HTTP)
+        raise URI::InvalidURIError.new unless parsed.is_a?(URI::HTTP) && parsed.host && !parsed.host.empty?
         add_value(params, link, 'login', 'branding', 'loginConsent', 'declineLink')
       rescue URI::InvalidURIError
         message = message + "\nlogin.branding.loginConsent.declineLink value #{link} is not a valid uri"

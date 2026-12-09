@@ -35,6 +35,16 @@ properties:
       consent:
         text: Terms and Conditions
         link: http://www.example.com
+      loginConsent:
+        enabled: true
+        title: "Notice and Consent"
+        text: |
+          You are accessing a system
+          that is provided for authorized use only.
+        acceptButtonText: "I Accept"
+        declineButtonText: "Decline"
+        declineLink: "https://www.example.com"
+        consentValidDuration: "12h"
     defaultIdentityProvider: uaa
     idpDiscoveryEnabled: true
     accountChooserEnabled: true

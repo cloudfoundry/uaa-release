@@ -379,6 +379,24 @@ properties:
     description: This text appears on registration and invitation after the words `I agree to` alongside a checkbox that must be selected before the user can continue.
   login.branding.consent.link:
     description: If `login.branding.consent.text` is set, the text after `I agree to` will be hyperlinked to this location.
+  login.branding.loginConsent.enabled:
+    description: |
+      When true, displays a mandatory consent modal on the UAA login page that users must accept, or leave via `login.branding.loginConsent.declineLink`, before they can use the login form.
+      UAA defaults to false if unset. Use `login.branding.consent` for the registration and invitation agreement checkbox.
+  login.branding.loginConsent.title:
+    description: Heading text for the login consent modal. UAA defaults to "Terms and Conditions" if unset.
+  login.branding.loginConsent.text:
+    description: Body content for the login consent modal. HTML is allowed. Required when `login.branding.loginConsent.enabled` is true.
+  login.branding.loginConsent.acceptButtonText:
+    description: Label for the accept button on the login consent modal. UAA defaults to "I Agree" if unset.
+  login.branding.loginConsent.declineButtonText:
+    description: Label for the decline button on the login consent modal, shown when `login.branding.loginConsent.declineLink` is set. UAA defaults to "Decline" if unset.
+  login.branding.loginConsent.declineLink:
+    description: Optional http/https URL. If set, the login consent modal shows a decline link pointing here instead of a Cancel button.
+  login.branding.loginConsent.consentValidDuration:
+    description: |
+      How long a user's acceptance of the login consent modal is remembered, e.g. "15m", "12h", "7d", "1w". Use "0" to always prompt.
+      UAA defaults to "1d" if unset.
   login.asset_base_url:
     description: "Deprecated in favor of branding properties. Base url for static assets, allows custom styling of the login server.  Use '/resources/pivotal' for Pivotal style."
     default: /resources/oss

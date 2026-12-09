@@ -484,6 +484,8 @@ properties:
     disableInternalAuth: true
     disableInternalUserManagement: true
     issuer: http://all-properties-set:8888/uaa
+    cbom:
+      enabled: true
     jwt:
       queryString:
         enabled: false

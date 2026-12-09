@@ -214,6 +214,8 @@ require_https: true
 https_port: 8443
 
 uaa:
+  cbom:
+    enabled: false
   url: https://uaa.bosh-lite.com
   limitedFunctionality:
     statusFile: /var/vcap/data/uaa/bbr_limited_mode.lock

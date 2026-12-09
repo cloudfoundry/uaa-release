@@ -201,6 +201,9 @@ properties:
     example: "localhost,127.0.0.0/8,127.0.1.1"
   uaa.issuer:
     description: "The url to use as the issuer URI"
+  uaa.cbom.enabled:
+    description: Enable the admin-only Cryptography Bill of Materials endpoint (GET /cbom).
+    default: false
   uaa.logging_level:
     description: Set UAA logging level.  (e.g. TRACE, DEBUG, INFO)
     default: INFO

@@ -549,6 +549,112 @@ describe 'uaa-release erb generation' do
     end
   end
 
+  context 'when login consent modal is specified' do
+    let!(:generated_cf_manifest) {generate_cf_manifest(input)}
+    let(:as_yml) {true}
+    let(:parsed_yaml) {read_and_parse_string_template(erb_template, generated_cf_manifest, as_yml)}
+    let(:input) {'spec/input/all-properties-set.yml'}
+    let(:erb_template) {'../jobs/uaa/templates/config/uaa.yml.erb'}
+
+    context 'and enabled is true with text provided' do
+      it 'does not raise an error and renders the fields' do
+        expect(parsed_yaml['login']['branding']['loginConsent']['enabled']).to eq(true)
+        expect(parsed_yaml['login']['branding']['loginConsent']['title']).to eq('Notice and Consent')
+        expect(parsed_yaml['login']['branding']['loginConsent']['acceptButtonText']).to eq('I Accept')
+        expect(parsed_yaml['login']['branding']['loginConsent']['declineButtonText']).to eq('Decline')
+        expect(parsed_yaml['login']['branding']['loginConsent']['declineLink']).to eq('https://www.example.com')
+        expect(parsed_yaml['login']['branding']['loginConsent']['consentValidDuration']).to eq('12h')
+      end
+    end
+
+    context 'and only enabled and text are provided' do
+      it 'leaves optional settings for UAA to resolve' do
+        consent = {'enabled' => true, 'text' => "<p>Read this notice before signing in.</p>\n"}
+        generated_cf_manifest['properties']['login']['branding']['loginConsent'] = consent
+
+        expect(parsed_yaml['login']['branding']['loginConsent']).to eq(consent)
+      end
+    end
+
+    context 'and enabled is true but text is missing' do
+      it 'raises an error' do
+        generated_cf_manifest['properties']['login']['branding']['loginConsent'].delete('text')
+        expect {
+          parsed_yaml
+        }.to raise_error(ArgumentError, /login.branding.loginConsent.text must be provided if login.branding.loginConsent.enabled is true/)
+      end
+    end
+
+    context 'and enabled is false' do
+      it 'does not require text and renders enabled as false' do
+        generated_cf_manifest['properties']['login']['branding']['loginConsent']['enabled'] = false
+        generated_cf_manifest['properties']['login']['branding']['loginConsent'].delete('text')
+        expect(parsed_yaml['login']['branding']['loginConsent']['enabled']).to eq(false)
+      end
+    end
+
+    context 'and the loginConsent block is not specified at all' do
+      it 'does not add a loginConsent key' do
+        generated_cf_manifest['properties']['login']['branding'].delete('loginConsent')
+        expect(parsed_yaml['login']['branding']).not_to have_key('loginConsent')
+      end
+    end
+
+    context 'and declineLink is a valid http/https URI' do
+      valid_uris = ['https://example.com',
+                    'https://example.com/',
+                    'http://example.com/',
+                    'https://example.com?',
+                    'https://example.com?a=b',
+                    'https://example.com?a=b&c=d',
+                    'https://example.com/?a=b',
+                    'https://example.com/some/path',
+                    'https://example.com#fragment',
+                    'https://example.io',
+                    'https://example.longtld',
+                    'https://subdomain.example.com',
+                    'https://example.co.uk',
+                    'https://example',
+                    'http://127.0.0.1',
+                    'http://224.1.1.1 '
+      ]
+
+      valid_uris.each do |url|
+        it 'does not raise an error' do
+          generated_cf_manifest['properties']['login']['branding']['loginConsent']['declineLink'] = url
+          parsed_yaml
+        end
+      end
+    end
+
+    context 'and declineLink is not a valid http/https URI' do
+      invalid_uris = ['www.example.com',
+                      'gabr://example.com',
+                      'example',
+                      'example.com',
+                      'example.com:666',
+                      '// ',
+                      '//a',
+                      '///a ',
+                      '///',
+                      'rdar://1234',
+                      'h://test ',
+                      ':// should fail',
+                      'ftp://foo.bar/',
+                      'ftps://foo.bar/',
+      ]
+
+      invalid_uris.each do |url|
+        it 'raises an error' do
+          generated_cf_manifest['properties']['login']['branding']['loginConsent']['declineLink'] = url
+          expect {
+            parsed_yaml
+          }.to raise_error(ArgumentError, /login.branding.loginConsent.declineLink value .* is not a valid uri/)
+        end
+      end
+    end
+  end
+
   context 'when clients have invalid properties' do
     let!(:generated_cf_manifest) {generate_cf_manifest(input)}
     let(:as_yml) {true}
